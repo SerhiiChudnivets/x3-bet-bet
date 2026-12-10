@@ -1383,7 +1383,8 @@ export default function LandingTemplate({ page, site }: { page: PageData; site: 
 
       if (tagName === 'link') {
         const linkRel = typeof attrs.rel === 'string' ? attrs.rel.toLowerCase() : ''
-        const linkKey = linkRel === 'canonical' ? 'link:canonical' : `link:${linkRel}:${attrs.href || key}`
+        const linkHreflang = typeof attrs.hrefLang === 'string' ? attrs.hrefLang : typeof attrs.hreflang === 'string' ? attrs.hreflang : ''
+        const linkKey = linkRel === 'canonical' ? 'link:canonical' : `link:${linkRel}:${linkHreflang.toLowerCase()}:${attrs.href || key}`
         if (seenHeadTags.has(linkKey)) continue
         seenHeadTags.add(linkKey)
         tags.push(<link key={linkKey} {...attrs} />)
